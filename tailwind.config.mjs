@@ -1,67 +1,39 @@
-import typography from '@tailwindcss/typography';
-
 export default {
   content: ['./src/**/*.{astro,html,js,jsx,ts,tsx,md,mdx}'],
   theme: {
     extend: {
       colors: {
-        sand: '#F4F1E7',
-        ink: '#1E1D18',
-        muted: '#6C665A',
+        paper: {
+          DEFAULT: '#F4F1E7',
+          deep: '#EBE6D6',
+          light: '#FAF8F1'
+        },
         line: '#DED6C4',
-        accent: '#1C6B9D',
-        paper: '#FAF8F1'
+        ink: {
+          DEFAULT: '#1E1D18',
+          muted: '#5E5A4F'
+        },
+        // Pencil strokes and list markers only, never text.
+        graphite: '#8A8476',
+        accent: '#185A85'
       },
       fontFamily: {
-        serif: ['"Instrument Serif"', '"Times New Roman"', 'serif'],
-        sans: ['"Inter Tight"', '"Helvetica Neue"', 'Arial', 'sans-serif']
+        serif: ['Newsreader', '"Times New Roman"', 'serif'],
+        sans: ['Inter', '"Helvetica Neue"', 'Arial', 'sans-serif']
       },
-      letterSpacing: {
-        wideish: '0.24em'
+      fontSize: {
+        h1: ['2.75rem', { lineHeight: '3.125rem', letterSpacing: '-0.02em' }],
+        lead: ['1.75rem', { lineHeight: '2.375rem', letterSpacing: '-0.02em' }],
+        h2: ['1.75rem', { lineHeight: '2.375rem', letterSpacing: '-0.01em' }],
+        h3: ['1.375rem', { lineHeight: '1.75rem', letterSpacing: '-0.017em' }],
+        body: ['1.125rem', { lineHeight: '1.875rem' }],
+        ui: ['0.875rem', { lineHeight: '1.25rem' }],
+        label: ['0.75rem', { lineHeight: '1rem', letterSpacing: '0.12em' }]
       },
-      boxShadow: {
-        soft: '0 20px 50px -30px rgba(30, 29, 24, 0.35)'
-      },
-      typography: ({ theme }) => ({
-        DEFAULT: {
-          css: {
-            color: theme('colors.ink'),
-            maxWidth: 'none',
-            a: {
-              color: theme('colors.ink'),
-              textDecoration: 'underline',
-              textDecorationThickness: '1px',
-              textUnderlineOffset: '4px',
-              '&:hover': {
-                color: theme('colors.accent')
-              }
-            },
-            h1: {
-              fontFamily: theme('fontFamily.serif').join(',')
-            },
-            h2: {
-              fontFamily: theme('fontFamily.serif').join(',')
-            },
-            h3: {
-              fontFamily: theme('fontFamily.serif').join(',')
-            },
-            blockquote: {
-              borderLeftColor: theme('colors.line'),
-              color: theme('colors.ink')
-            },
-            code: {
-              backgroundColor: theme('colors.paper'),
-              padding: '0.2em 0.35em',
-              borderRadius: '0.25rem'
-            },
-            pre: {
-              backgroundColor: theme('colors.paper'),
-              border: `1px solid ${theme('colors.line')}`
-            }
-          }
-        }
-      })
+      maxWidth: {
+        frame: '60rem',
+        measure: '42.5rem'
+      }
     }
-  },
-  plugins: [typography]
+  }
 };

@@ -1,44 +1,50 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import PencilRule from '../components/PencilRule.astro';
 import { formatDate } from '../utils/formatDate';
 
-const {
-  title,
-  description,
-  date,
-  tags = [],
-  heroImage
-} = Astro.props;
-
-const safeTags = Array.isArray(tags) ? (tags as string[]) : [];
+const { title, description, date, heroImage } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description ?? 'Blog post by Gerard Clos.'}>
-  <article class="space-y-10">
-    <header class="space-y-6">
-      <div class="eyebrow">{formatDate(date)}</div>
-      <h1 class="font-serif text-4xl leading-tight md:text-5xl">{title}</h1>
-      {description && (
-        <p class="max-w-2xl text-lg text-muted">
-          {description}
-        </p>
-      )}
-      {safeTags.length > 0 && (
-        <ul class="flex flex-wrap gap-2 text-xs uppercase tracking-[0.18em] text-muted">
-          {safeTags.map((tag: string) => (
-            <li class="border border-line px-2 py-1">{tag}</li>
-          ))}
-        </ul>
-      )}
-      {heroImage && (
-        <div class="surface overflow-hidden">
-          <img src={heroImage} alt={title} class="h-auto w-full" loading="eager" />
-        </div>
-      )}
-    </header>
+  <div class="max-w-measure">
+    <a href="/blog" class="-mt-4 flex min-h-11 w-fit items-center gap-1 text-ui font-medium text-ink-muted">
+      <Arrow back />
+      All posts
+    </a>
 
-    <div class="prose prose-lg">
-      <slot />
-    </div>
-  </article>
+    <article class="mt-6">
+      <header class="mb-10">
+        <time datetime={date.toISOString().slice(0, 10)} class="label block">
+          {formatDate(date)}
+        </time>
+        <h1 class="mt-4 text-[2.25rem] leading-[2.625rem] tracking-[-0.02em] sm:text-h1">{title}</h1>
+        {description && <p class="mt-4 text-ink-muted">{description}</p>}
+        {heroImage && <img src={heroImage} alt="" class="mt-8 h-auto w-full" />}
+      </header>
+
+      <div class="article">
+        <slot />
+      </div>
+    </article>
+
+    <footer class="mt-10">
+      <PencilRule />
+      <div class="mt-8 flex items-center gap-4">
+        <img
+          src="/img/avatar.webp"
+          alt=""
+          width="64"
+          height="64"
+          class="size-16 shrink-0 rounded-full border border-line"
+        />
+        <p class="text-ui text-ink-muted">
+          CTO at{' '}
+          <a href="https://latitude.so" class="link" target="_blank" rel="noopener">Latitude</a>.
+          Writing on product, engineering and AI.
+        </p>
+      </div>
+    </footer>
+  </div>
 </BaseLayout>

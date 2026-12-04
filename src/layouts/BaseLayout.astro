@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import PencilLine from '../components/PencilLine.astro';
 
 const {
   title = 'Gerard Clos',
@@ -8,58 +9,59 @@ const {
 
 const siteTitle = 'Gerard Clos';
 const pageTitle = title === siteTitle ? siteTitle : `${title} · ${siteTitle}`;
+
+const nav = [
+  { label: 'Latitude', href: 'https://latitude.so' },
+  { label: 'idem', href: 'https://idem.so' },
+  { label: 'X', href: 'https://x.com/geclos' }
+];
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#F4F1E7" />
     <link rel="icon" href="/img/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:opsz,wght@8..144,400;8..144,500;8..144,600&family=Inter+Tight:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap"
       rel="stylesheet"
     />
     <title>{pageTitle}</title>
   </head>
-  <body class="bg-sand text-ink">
-    <div class="min-h-screen">
-      <header>
-        <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-10">
-          <a href="/" class="font-serif text-xl tracking-tight no-underline">
-            Gerard Clos
+  <body>
+    <header class="frame flex h-[6.125rem] items-center justify-between">
+      <a href="/" class="rounded-full">
+        <img
+          src="/img/avatar.webp"
+          alt="Gerard Clos, home"
+          width="48"
+          height="48"
+          class="size-[3.125rem] rounded-full border border-line"
+        />
+      </a>
+      <nav class="flex items-center gap-1 text-ui font-medium text-ink-muted">
+        {nav.map(({ label, href }) => (
+          <a
+            href={href}
+            class="relative flex min-h-11 items-center justify-center px-2.5 after:absolute after:inset-y-0 after:-inset-x-[7px]"
+            target="_blank"
+            rel="noopener"
+          >
+            {label}
           </a>
-          <nav class="flex items-center gap-6 text-sm text-muted">
-            <a href="/blog" class="no-underline">
-              Blog
-            </a>
-            <a
-              href="https://latitude.so"
-              class="no-underline"
-              target="_blank"
-              rel="noopener"
-            >
-              Latitude
-            </a>
-            <a
-              href="https://x.com/geclos"
-              class="no-underline"
-              target="_blank"
-              rel="noopener"
-            >
-              X
-            </a>
-          </nav>
-        </div>
-      </header>
+        ))}
+      </nav>
+    </header>
 
-      <main class="mx-auto w-full max-w-6xl px-6 pb-20">
-        <slot />
-      </main>
-    </div>
+    <main class="frame pt-16">
+      <slot />
+    </main>
+
+    <PencilLine />
   </body>
 </html>

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
 import { getCollection } from 'astro:content';
-import { formatDate } from '../../utils/formatDate';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
@@ -9,49 +9,15 @@ const posts = (await getCollection('blog')).sort(
 ---
 
 <BaseLayout title="Blog" description="Writing on product, engineering, and AI.">
-  <section class="space-y-6">
-    <div class="space-y-3">
-      <div class="eyebrow">Blog</div>
-      <h1 class="font-serif text-4xl md:text-5xl">Notes and essays</h1>
-      <p class="max-w-2xl text-base text-muted">
-        Writing on product strategy, engineering practice, and the systems we
-        build.
+  <div class="max-w-measure">
+    <header class="mb-9">
+      <div class="label">Blog</div>
+      <h1 class="mt-3 text-h1">Notes and essays</h1>
+      <p class="mt-2.5 text-ink-muted">
+        Writing on product strategy, engineering practice, and the systems we build.
       </p>
-    </div>
-    <div class="divider"></div>
-  </section>
+    </header>
 
-  <section class="divide-y divide-line border-y border-line">
-    {posts.map((post) => {
-      const frontmatterSlug =
-        typeof post.data.slug === 'string' && post.data.slug.trim()
-          ? post.data.slug.trim()
-          : undefined;
-      const slug = frontmatterSlug ?? post.slug;
-      return (
-        <article class="grid gap-6 py-8 md:grid-cols-[1fr_2.3fr]">
-          <div class="space-y-3 text-xs uppercase tracking-[0.18em] text-muted">
-            <span>{formatDate(post.data.date)}</span>
-            {post.data.tags?.length ? (
-              <div class="flex flex-wrap gap-2">
-                {post.data.tags.map((tag) => (
-                  <span class="border border-line px-2 py-1">{tag}</span>
-                ))}
-              </div>
-            ) : null}
-          </div>
-          <div class="space-y-3">
-            <h2 class="font-serif text-2xl leading-snug">
-              <a href={`/blog/${slug}`} class="no-underline">
-                {post.data.title}
-              </a>
-            </h2>
-            {post.data.description && (
-              <p class="text-base text-muted">{post.data.description}</p>
-            )}
-          </div>
-        </article>
-      );
-    })}
-  </section>
+    <PostList posts={posts} />
+  </div>
 </BaseLayout>

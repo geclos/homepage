@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../utils/formatDate';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  /** Heading level for post titles, to keep the page outline correct. */
+  heading?: 'h2' | 'h3';
+}
+
+const { posts, heading: Heading = 'h2' } = Astro.props;
+---
+
+{/* Posts are separated by space alone: 32px between entries, much more than within one. */}
+<ul class="space-y-2">
+  {posts.map((post) => (
+    <li>
+      <a
+        href={`/blog/${post.id}`}
+        class="group grid gap-x-6 gap-y-1 py-3 sm:grid-cols-[7rem_1fr] sm:items-baseline"
+      >
+        <time datetime={post.data.date.toISOString().slice(0, 10)} class="text-ui text-ink-muted">
+          {formatDate(post.data.date)}
+        </time>
+        <div>
+          <Heading class="text-h3 font-medium group-hover:text-accent">{post.data.title}</Heading>
+          {post.data.description && (
+            <p class="mt-2 text-ui text-ink-muted">{post.data.description}</p>
+          )}
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>
