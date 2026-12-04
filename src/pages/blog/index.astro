@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostList from '../../components/PostList.astro';
+import BackLink from '../../components/BackLink.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog')).sort(
@@ -10,7 +11,9 @@ const posts = (await getCollection('blog')).sort(
 
 <BaseLayout title="Blog" description="Writing on product, engineering, and AI.">
   <div class="max-w-measure">
-    <header class="mb-9">
+    <BackLink href="/">Home</BackLink>
+
+    <header class="mb-9 mt-6">
       <div class="label">Blog</div>
       <h1 class="mt-3 text-h1">Notes and essays</h1>
       <p class="mt-2.5 text-ink-muted">

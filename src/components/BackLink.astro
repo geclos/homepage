@@ -1,0 +1,14 @@
+---
+import Arrow from './Arrow.astro';
+
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<a href={href} class="-mt-4 flex min-h-11 w-fit items-center gap-1 text-ui font-medium text-ink-muted">
+  <Arrow back />
+  <slot />
+</a>

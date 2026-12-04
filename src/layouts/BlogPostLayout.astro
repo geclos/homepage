@@ -1,18 +1,22 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import Arrow from '../components/Arrow.astro';
+import ArrowUpRight from '../components/ArrowUpRight.astro';
+import BackLink from '../components/BackLink.astro';
+import PencilDefs from '../components/PencilDefs.astro';
 import PencilRule from '../components/PencilRule.astro';
 import { formatDate } from '../utils/formatDate';
 
 const { title, description, date, heroImage } = Astro.props;
+
+const shareUrl = new URL('https://x.com/intent/post');
+shareUrl.searchParams.set('text', title);
+shareUrl.searchParams.set('url', new URL(Astro.url.pathname, Astro.site).href);
 ---
 
 <BaseLayout title={title} description={description ?? 'Blog post by Gerard Clos.'}>
+  <PencilDefs />
   <div class="max-w-measure">
-    <a href="/blog" class="-mt-4 flex min-h-11 w-fit items-center gap-1 text-ui font-medium text-ink-muted">
-      <Arrow back />
-      All posts
-    </a>
+    <BackLink href="/blog">All posts</BackLink>
 
     <article class="mt-6">
       <header class="mb-10">
@@ -31,20 +35,36 @@ const { title, description, date, heroImage } = Astro.props;
 
     <footer class="mt-10">
       <PencilRule />
-      <div class="mt-8 flex items-center gap-4">
-        <img
-          src="/img/avatar.webp"
-          alt=""
-          width="64"
-          height="64"
-          class="size-16 shrink-0 rounded-full border border-line"
-        />
-        <p class="text-ui text-ink-muted">
-          CTO at{' '}
-          <a href="https://latitude.so" class="link" target="_blank" rel="noopener">Latitude</a>.
-          Writing on product, engineering and AI.
-        </p>
-      </div>
+      <a
+        href={shareUrl.href}
+        class="mt-5 flex min-h-11 w-fit items-center gap-1.5 text-ui font-medium text-ink-muted"
+        target="_blank"
+        rel="noopener"
+      >
+        Share on X
+        <ArrowUpRight />
+      </a>
     </footer>
   </div>
 </BaseLayout>
+
+<script>
+  // Beside a margin note there is nowhere to jump to, so a marker points its note
+  // out instead. Without a margin column the link jumps to the notes at the end.
+  for (const ref of document.querySelectorAll<HTMLAnchorElement>('a[data-footnote-ref]')) {
+    const note = document.querySelector<HTMLElement>(`[data-note="${ref.getAttribute('href')}"]`);
+    if (!note) continue;
+    const beside = () => note.getClientRects().length > 0;
+
+    note.addEventListener('animationend', () => note.classList.remove('is-cited'));
+
+    ref.addEventListener('click', (event) => {
+      if (!beside() || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      note.scrollIntoView({ block: 'nearest' });
+      note.classList.remove('is-cited');
+      void note.offsetWidth; // restarts the animation on a repeat click
+      note.classList.add('is-cited');
+    });
+  }
+</script>

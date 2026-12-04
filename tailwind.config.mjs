@@ -1,5 +1,5 @@
 export default {
-  content: ['./src/**/*.{astro,html,js,jsx,ts,tsx,md,mdx}'],
+  content: ['./src/**/*.{astro,html,js,jsx,ts,tsx,md,mdx,mjs}'],
   theme: {
     extend: {
       colors: {
@@ -14,8 +14,7 @@ export default {
           muted: '#5E5A4F'
         },
         // Pencil strokes and list markers only, never text.
-        graphite: '#8A8476',
-        accent: '#185A85'
+        graphite: '#8A8476'
       },
       fontFamily: {
         serif: ['Newsreader', '"Times New Roman"', 'serif'],

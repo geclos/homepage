@@ -1,0 +1,41 @@
+---
+import PencilRule from './PencilRule.astro';
+import { booksPerShelf, type StyledBook } from '../data/bookStyles';
+
+interface Props {
+  books: StyledBook[];
+}
+
+const { books } = Astro.props;
+
+// A new shelf starts every few books, so the list can keep growing.
+const shelves = Array.from({ length: Math.ceil(books.length / booksPerShelf) }, (_, i) =>
+  books.slice(i * booksPerShelf, (i + 1) * booksPerShelf)
+);
+---
+
+<nav aria-label="Bookshelf" class="w-full max-w-[26rem] space-y-6">
+  {shelves.map((shelf) => (
+    <div>
+      <ul class="flex items-end gap-1 px-1">
+        {shelf.map(({ id, title, cover, text, spine }) => (
+          <li
+            class:list={['min-w-0', spine.tilt && 'mr-3']}
+            style={{ flex: `0 1 ${spine.width}px` }}
+          >
+            <a
+              href={`#${id}`}
+              class="flex origin-bottom flex-col items-center overflow-hidden rounded-sm py-3 shadow-[inset_-5px_0_0_rgba(0,0,0,0.08)] transition-transform hover:-translate-y-1.5"
+              style={{ height: `${spine.height}px`, backgroundColor: cover, color: text, rotate: `${spine.tilt}deg` }}
+            >
+              <span class="min-h-0 flex-1 rotate-180 overflow-hidden text-ellipsis whitespace-nowrap text-end font-serif text-[0.9375rem] font-medium leading-5 [writing-mode:vertical-rl]">
+                {title}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <PencilRule />
+    </div>
+  ))}
+</nav>

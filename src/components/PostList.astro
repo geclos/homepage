@@ -4,11 +4,9 @@ import { formatDate } from '../utils/formatDate';
 
 interface Props {
   posts: CollectionEntry<'blog'>[];
-  /** Heading level for post titles, to keep the page outline correct. */
-  heading?: 'h2' | 'h3';
 }
 
-const { posts, heading: Heading = 'h2' } = Astro.props;
+const { posts } = Astro.props;
 ---
 
 {/* Posts are separated by space alone: 32px between entries, much more than within one. */}
@@ -23,7 +21,7 @@ const { posts, heading: Heading = 'h2' } = Astro.props;
           {formatDate(post.data.date)}
         </time>
         <div>
-          <Heading class="text-h3 font-medium group-hover:text-accent">{post.data.title}</Heading>
+          <h2 class="text-h3 font-medium"><span class="pencil-hover">{post.data.title}</span></h2>
           {post.data.description && (
             <p class="mt-2 text-ui text-ink-muted">{post.data.description}</p>
           )}

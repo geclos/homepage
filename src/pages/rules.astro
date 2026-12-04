@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackLink from '../components/BackLink.astro';
+import { intro, rules } from '../data/rules';
+
+// How far each rule steps in from the left edge, in px. Repeats after the last.
+const indents = [0, 96, 32, 160, 64, 128, 16];
+---
+
+<BaseLayout title="Rules" description={intro}>
+  <BackLink href="/">Home</BackLink>
+
+  <header class="mt-4 max-w-[32rem]">
+    <h1 class="text-[4rem] leading-none tracking-[-0.03em] sm:text-[6.5rem]">Rules</h1>
+    <p class="mt-6 font-serif text-[1.3125rem] italic leading-8 text-ink-muted">{intro}</p>
+  </header>
+
+  <ol class="mt-[8.75rem] space-y-24 sm:space-y-[7.5rem]">
+    {rules.map((rule, i) => (
+      <li
+        class="relative isolate ml-[calc(var(--indent)*0.25)] max-w-[40rem] md:ml-[var(--indent)]"
+        style={`--indent: ${indents[i % indents.length]}px`}
+      >
+        <span
+          class="pointer-events-none absolute -left-3.5 -top-[4.25rem] -z-10 select-none font-serif text-[9rem] leading-none text-paper-deep sm:text-[11rem]"
+          aria-hidden="true"
+        >
+          {i + 1}
+        </span>
+        <p class="text-pretty font-serif text-[2rem] leading-[2.5rem] tracking-[-0.02em] sm:text-[2.75rem] sm:leading-[3.25rem]">
+          {rule}
+        </p>
+        <svg
+          class="mt-3 block h-2.5 w-full max-w-[25rem] text-graphite"
+          viewBox="0 0 400 10"
+          preserveAspectRatio="none"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M2 6C60 3 150 6 230 5S340 0 376 3s14 5 22 5"
+            opacity="0.75"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
+      </li>
+    ))}
+  </ol>
+</BaseLayout>

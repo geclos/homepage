@@ -1,29 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Arrow from '../components/Arrow.astro';
-import PostList from '../components/PostList.astro';
-import { getCollection } from 'astro:content';
-
-const posts = (await getCollection('blog'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
 ---
 
 <BaseLayout title="Gerard Clos" description="Personal website and blog.">
-  <div class="max-w-measure">
-    <h1 class="max-w-[40rem] text-[1.5rem] leading-[2.125rem] sm:text-lead">
+  <div class="max-w-measure text-pretty font-serif text-[1.5rem] leading-[2.125rem] sm:text-lead">
+    <h1>
       Hi, I’m Gerard, CTO at{' '}
       <a href="https://latitude.so" class="link" target="_blank" rel="noopener">Latitude</a>. I write
       about product, engineering, and the ways AI is changing how we build.
     </h1>
-
-    <section class="mt-20">
-      <h2 class="label mb-2 !font-sans">Latest posts</h2>
-      <PostList posts={posts} heading="h3" />
-      <a href="/blog" class="mt-2 inline-flex min-h-11 items-center gap-1 text-ui font-medium text-accent">
-        All posts
-        <Arrow />
-      </a>
-    </section>
+    <p class="mt-6">
+      Read my <a href="/blog" class="link">latest posts</a>, browse the{' '}
+      <a href="/library" class="link">library</a>, or see the <a href="/rules" class="link">rules</a> I
+      live by.
+    </p>
   </div>
 </BaseLayout>

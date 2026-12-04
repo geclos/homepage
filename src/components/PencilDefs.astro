@@ -1,0 +1,20 @@
+---
+// Graphite filters for the pencil digits and strokes in posts. They are defined
+// once, outside any element that may be hidden, so every drawing can use them.
+const files = import.meta.glob<string>('../assets/pencil-digits/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true
+});
+
+const filters = Object.values(files).map((svg) => svg.match(/<filter[\s\S]*<\/filter>/)![0]);
+// Rings and rules reuse the grain of digit 0 with a wider area, so thin strokes aren't clipped.
+const ring = filters[0]
+  .replace('gc-pencil-0', 'gc-pencil-ring')
+  .replace('y="-40%"', 'y="-100%"')
+  .replace('height="180%"', 'height="300%"');
+---
+
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <defs set:html={[...filters, ring].join('')} />
+</svg>
