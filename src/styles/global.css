@@ -3,33 +3,172 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    @apply bg-sand text-ink;
+  body {
+    @apply min-h-screen bg-paper font-sans text-body text-ink antialiased;
   }
 
-  body {
-    @apply min-h-screen bg-sand text-ink font-sans antialiased;
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
   }
 
   a {
-    @apply text-current underline decoration-[0.06em] underline-offset-4 transition-colors;
+    @apply text-current transition-colors hover:text-accent;
   }
 
-  a:hover {
-    @apply text-accent;
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent;
   }
 }
 
 @layer components {
-  .eyebrow {
-    @apply text-xs uppercase tracking-wideish text-muted;
+  /* One frame for header and content, so every page shares one left edge. */
+  .frame {
+    @apply mx-auto w-full max-w-frame px-6 sm:px-8;
   }
 
-  .divider {
-    @apply h-px w-full bg-line;
+  .label {
+    @apply text-label font-medium uppercase text-ink-muted;
   }
 
-  .surface {
-    @apply bg-paper border border-line;
+  /* Dissolves the shoulders into the paper along a curve; the face stays solid. */
+  .avatar-fade {
+    -webkit-mask-image: radial-gradient(ellipse 75% 62% at 50% 36%, #000 60%, transparent 100%);
+    mask-image: radial-gradient(ellipse 75% 62% at 50% 36%, #000 60%, transparent 100%);
+  }
+
+  .link {
+    @apply text-accent underline decoration-1 underline-offset-4;
+  }
+
+  /* Rendered markdown. */
+  .article {
+    overflow-wrap: break-word;
+  }
+
+  .article > * {
+    @apply my-6;
+  }
+
+  .article > :first-child {
+    @apply mt-0;
+  }
+
+  .article > :last-child {
+    @apply mb-0;
+  }
+
+  .article > p:first-child {
+    @apply font-serif;
+    font-size: 1.375rem;
+    line-height: 2rem;
+    letter-spacing: -0.015em;
+  }
+
+  .article h2 {
+    @apply mb-5 mt-14 text-h2 font-medium;
+  }
+
+  .article h3,
+  .article h4 {
+    @apply mb-3 mt-8 font-serif text-h3 font-medium;
+  }
+
+  .article :is(h2, h3, h4) + * {
+    @apply mt-0;
+  }
+
+  .article a {
+    @apply link;
+  }
+
+  /* Only 400 and 500 are loaded; heavier defaults would be faked by the browser. */
+  .article :is(strong, b, th) {
+    @apply font-medium;
+  }
+
+  .article ul,
+  .article ol {
+    @apply pl-6;
+  }
+
+  .article li {
+    @apply relative my-2;
+  }
+
+  .article ul > li::before {
+    @apply absolute -left-6 text-graphite;
+    content: '–';
+  }
+
+  .article ol {
+    @apply list-decimal;
+  }
+
+  .article li::marker {
+    @apply text-graphite;
+  }
+
+  .article blockquote {
+    @apply bg-paper-deep px-6 py-4;
+  }
+
+  .article blockquote > * + * {
+    @apply mt-4;
+  }
+
+  .article :not(pre) > code {
+    @apply rounded bg-paper-deep px-1.5 py-0.5 text-[0.875em];
+  }
+
+  .article pre {
+    @apply overflow-x-auto rounded p-4 text-ui;
+    /* Shiki sets an inline background. */
+    background-color: theme('colors.paper.deep') !important;
+  }
+
+  .article img {
+    @apply h-auto max-w-full;
+  }
+
+  .article li.task-list-item::before {
+    content: none;
+  }
+
+  .article li.task-list-item > input {
+    @apply absolute -left-6 top-2;
+  }
+
+  /* Footnotes ship with a screen-reader-only heading; Tailwind can't see its class. */
+  .article .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .article .footnotes {
+    @apply mt-12 border-t border-line pt-6 text-ui text-ink-muted;
+  }
+
+  /* Shiki's comment grey is just under 4.5:1 on paper-deep. */
+  .article pre span[style*='#66707B'] {
+    color: theme('colors.ink.muted') !important;
+  }
+
+  .article hr {
+    @apply my-12 border-line;
+  }
+
+  .article table {
+    @apply block w-full overflow-x-auto text-ui;
+  }
+
+  .article th,
+  .article td {
+    @apply border-b border-line py-2 pr-4 text-left align-top;
   }
 }
